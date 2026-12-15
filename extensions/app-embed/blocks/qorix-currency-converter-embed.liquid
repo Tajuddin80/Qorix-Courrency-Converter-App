@@ -42,9 +42,14 @@
 {% endif %}
 {%- comment -%} The first-load modal's country list: every country in the store's active markets. {%- endcomment -%}
 {% assign show_country_selector = false %}
-{% if visibility.showModalOnFirstLoad == true and localization.available_countries.size > 1 %}
-  {% assign show_country_selector = true %}
-{% endif %}
+{%- comment -%}
+  Temporarily turned off: the modal shows only language and currency for now.
+  Restore this block to bring back the Country/region picker (it also switches the modal title
+  and adds the country_code field to the localization form).
+  {% if visibility.showModalOnFirstLoad == true and localization.available_countries.size > 1 %}
+    {% assign show_country_selector = true %}
+  {% endif %}
+{%- endcomment -%}
 {% assign combine_switchers = false %}
 {% if show_currency_switcher and show_language_switcher %}
   {% assign combine_switchers = true %}

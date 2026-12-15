@@ -15,9 +15,22 @@
     max-width: fit-content;
     max-height: fit-content;
 }
+/*
+  Keeps a large combined widget on screen. Percentages resolve against the viewport here
+  (position: fixed), and against the device screen in the admin preview (position: absolute).
+  Edge positions leave the offset on one side and 8px on the other; centred positions leave
+  room for the offset on both sides. When the limit applies, the trigger shortens its labels.
+*/
+[data-currency-converter-root].floating-widget:has(> [data-qorix-combined]) {
+    max-width: calc(100% - var(--horizontal, 0px) - 8px);
+}
+[data-currency-converter-root].floating-widget:is(.top_center, .bottom_center):has(> [data-qorix-combined]) {
+    max-width: calc(100% - 2 * var(--horizontal, 0px) - 16px);
+}
 [data-currency-converter-root].inject-widget {
     position: relative;
     width: fit-content;
+    max-width: calc(100vw - 16px);
     left: var(--horizontal);
     top: var(--vertical);
 }
@@ -234,6 +247,11 @@
     position: relative;
 }
 
+/* Lets the combined widget shrink to the root's width limit instead of overflowing it. */
+[data-currency-converter-root] > [data-qorix-combined] {
+    min-width: 0;
+}
+
 [data-currency-converter-root] [data-qorix-combined] [hidden] {
     display: none !important;
 }
@@ -250,7 +268,7 @@
     align-items: center;
     box-sizing: border-box;
     gap: 10px;
-    max-width: calc(100vw - 16px);
+    max-width: 100%;
     min-height: 48px;
     padding: 10px 14px;
     border: 1px solid var(--w-border-color, #ddd);
@@ -260,7 +278,12 @@
     font-size: 14px;
     line-height: 1.3;
     transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
-    transform: scale(var(--w-size-scale, 1));
+    /*
+      zoom, not transform: scale(), so the larger size takes up layout space. The widget then
+      grows away from the edge it is anchored to, the width limit above can contain it, and the
+      panel opens below the enlarged trigger instead of over it.
+    */
+    zoom: var(--w-size-scale, 1);
 }
 
 [data-currency-converter-root] .qorix-combined-trigger:is(:hover, [aria-expanded="true"]) {
